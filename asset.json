@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "desk-lamp",
+  "title": "Desk lamp",
+  "description": "One adjustable desk lamp for Blender, with a bendy neck and a cone shade.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/desk-lamp",
+  "tags": [
+    "2000s",
+    "desk",
+    "dorm",
+    "lamp",
+    "light",
+    "modern",
+    "office"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
