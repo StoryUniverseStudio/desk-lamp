@@ -1,24 +1,83 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "desk-lamp",
   "title": "Desk lamp",
   "description": "One adjustable desk lamp for Blender, with a bendy neck and a cone shade.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/desk-lamp",
-  "tags": [
-    "2000s",
-    "desk",
-    "dorm",
-    "lamp",
-    "light",
-    "modern",
-    "office"
-  ],
+  "tags": ["2000s", "desk", "dorm", "lamp", "light", "modern", "office"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "lamp", "name": "Lamp", "offer": {"kind": "node_group", "name": "Desk lamp"}, "settings": {"Seed": 1}},
+    {
+      "id": "lamp-low",
+      "name": "Lamp low",
+      "offer": {"kind": "node_group", "name": "Desk lamp"},
+      "settings": {"Seed": 2, "Height": 0.28, "Reach": 0.22, "Head tilt": 0.1}
+    },
+    {
+      "id": "lamp-upright",
+      "name": "Lamp upright",
+      "offer": {"kind": "node_group", "name": "Desk lamp"},
+      "settings": {"Seed": 3, "Height": 0.45, "Reach": 0.06, "Head tilt": 1.0}
+    }
+  ],
+  "movement": [{"offer": {"kind": "node_group", "name": "Desk lamp"}, "setting": "Head tilt", "kind": "turn"}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Desk lamp",
+        "kind": "node_group",
+        "file": "Desk lamp.blend",
+        "settings": [
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.36,
+            "min": 0.15,
+            "max": 0.8,
+            "description": "To the top of the neck"
+          },
+          {
+            "name": "Reach",
+            "type": "number",
+            "unit": "m",
+            "default": 0.15,
+            "min": 0.02,
+            "max": 0.5,
+            "description": "How far the neck leans forward"
+          },
+          {
+            "name": "Head tilt",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.45,
+            "min": -1.5,
+            "max": 1.8,
+            "description": "0 points straight down"
+          },
+          {"name": "Shade width", "type": "number", "unit": "m", "default": 0.13, "min": 0.06, "max": 0.3},
+          {"name": "Shade length", "type": "number", "unit": "m", "default": 0.125, "min": 0.05, "max": 0.3},
+          {"name": "Base width", "type": "number", "unit": "m", "default": 0.15, "min": 0.06, "max": 0.3},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Paint", "Neck", "Inside", "Bulb", "Switch"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Desk lamp", "kind": "object", "file": "Desk lamp.blend"}
+    ]
   }
 }
